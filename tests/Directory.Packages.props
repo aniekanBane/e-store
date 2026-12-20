@@ -1,0 +1,17 @@
+<Project>
+
+  <Import Project="../Directory.Packages.props" />
+
+  <PropertyGroup>
+    <XUnitVersion>4.0.4</XUnitVersion>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageVersion Include="Aspire.Hosting.Testing" Version="$(AspireVersion)" />
+    <PackageVersion Include="Microsoft.Testing.Extensions.CodeCoverage" Version="18.12.0" />
+    <PackageVersion Include="xunit.analyzers" Version="2.4.0" />
+    <PackageVersion Include="xunit.v3" Version="$(XUnitVersion)" />
+    <PackageVersion Include="xunit.v3.extensibility.core" Version="$(XUnitVersion)" />
+  </ItemGroup>
+
+</Project>

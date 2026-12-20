@@ -1,0 +1,8 @@
+{
+  "appHost": {
+    "path": "src/EStore.AppHost/EStore.AppHost.csproj"
+  },
+  "sdk": {
+    "version": "17.0.0"
+  }
+}

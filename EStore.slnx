@@ -1,0 +1,19 @@
+<Solution>
+  <Folder Name="/Solution Items/">
+    <File Path=".editorconfig" />
+    <File Path="aspire.config.json" />
+    <File Path="Directory.Build.props" />
+    <File Path="Directory.Packages.props" />
+    <File Path="global.json" />
+  </Folder>
+  <Folder Name="/src/">
+    <Project Path="src/EStore.ApiService/EStore.ApiService.csproj" />
+    <Project Path="src/EStore.AppHost/EStore.AppHost.csproj" />
+    <Project Path="src/EStore.ServiceDefaults/EStore.ServiceDefaults.csproj" />
+    <Project Path="src/EStore.Web/EStore.Web.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/EStore.E2ETests/EStore.E2ETests.csproj" />
+    <Project Path="tests/EStore.TestHelpers/EStore.TestHelpers.csproj" />
+  </Folder>
+</Solution>

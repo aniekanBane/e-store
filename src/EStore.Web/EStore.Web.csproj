@@ -1,0 +1,12 @@
+﻿<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <UserSecretsId>45a59e84-63d5-4004-986b-bb3907518e4b</UserSecretsId>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\EStore.ServiceDefaults\EStore.ServiceDefaults.csproj" />
+  </ItemGroup>
+
+</Project>
