@@ -23,4 +23,6 @@ jobs:
         run: dotnet build --no-restore -c Release
       - name: Test
         run: dotnet test --no-build --verbosity normal -c Release
+        env:
+          TEST_ENVIRONMENT: CI
         timeout-minutes: 30
