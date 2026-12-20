@@ -12,7 +12,7 @@ namespace EStore.E2ETests;
 public class AspireTestFixture : IAsyncLifetime
 {
     private static readonly TimeSpan DefaultTimeout = TestEnvironment.IsCI
-        ? TimeSpan.FromMinutes(10)
+        ? TimeSpan.FromMinutes(5)
         : TimeSpan.FromSeconds(60);
 
     private DistributedApplication _app = null!;
@@ -41,8 +41,15 @@ public class AspireTestFixture : IAsyncLifetime
                 logging.AddFilter("Aspire.", LogLevel.Debug);
             });
             appHost.Services.ConfigureHttpClientDefaults(clientBuilder =>
-                clientBuilder.AddStandardResilienceHandler()
-            );
+            {
+                clientBuilder.ConfigurePrimaryHttpMessageHandler(() => new HttpClientHandler
+                {
+                    ServerCertificateCustomValidationCallback = static (request, _, _, errors) =>
+                        errors == System.Net.Security.SslPolicyErrors.None
+                        || request.RequestUri?.IsLoopback == true,
+                });
+                clientBuilder.AddStandardResilienceHandler();
+            });
 
             _app = await appHost.BuildAsync(cts.Token).WaitAsync(cts.Token);
             await _app.StartAsync(cts.Token).WaitAsync(cts.Token);
