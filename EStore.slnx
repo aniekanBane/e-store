@@ -15,5 +15,6 @@
   <Folder Name="/tests/">
     <Project Path="tests/EStore.E2ETests/EStore.E2ETests.csproj" />
     <Project Path="tests/EStore.TestHelpers/EStore.TestHelpers.csproj" />
+    <Project Path="tests/EStore.UnitTests/EStore.UnitTests.csproj" />
   </Folder>
 </Solution>

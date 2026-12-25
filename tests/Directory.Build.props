@@ -4,7 +4,7 @@
 
   <PropertyGroup Condition="'$(MSBuildProjectName)' != 'EStore.TestHelpers'">
     <UseMicrosoftTestingPlatformRunner>true</UseMicrosoftTestingPlatformRunner>
-    <TestingPlatformCommandLineArguments>$(TestingPlatformCommandLineArguments) --config-file "$(MSBuildThisFileDirectory)testconfig.json"</TestingPlatformCommandLineArguments>
+    <TestingPlatformCommandLineArguments>$(TestingPlatformCommandLineArguments) --config-file "$(MSBuildThisFileDirectory)testconfig.json" --coverage-output "$(MSBuildProjectName).coverage.xml"</TestingPlatformCommandLineArguments>
   </PropertyGroup>
 
 </Project>
