@@ -1,0 +1,14 @@
+<NsDepCoConfig>
+
+    <Allowed From="*" To="*" />
+
+    <Disallowed From="EStore.ApiService.Domain.*" To="EStore.ApiService.Persistence.*" />
+    <Disallowed From="EStore.ApiService.Domain.*" To="EStore.ApiService.Presentation.*" />
+
+    <Disallowed From="EStore.ApiService.Persistence.*" To="EStore.ApiService.Presentation.*" />
+
+    <AnalyzerConfig>
+        <IssueKind Name="IllegalDependency" Severity="Error" />
+    </AnalyzerConfig>
+
+</NsDepCoConfig>
