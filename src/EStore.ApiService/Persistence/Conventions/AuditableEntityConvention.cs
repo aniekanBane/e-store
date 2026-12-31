@@ -8,7 +8,7 @@ using Microsoft.EntityFrameworkCore.Metadata.Conventions;
 namespace EStore.ApiService.Persistence.Conventions;
 
 /// <summary>
-/// Add a conventions for mapping entities implementing <see cref="IAuditableEntity"/>.
+/// Adds a convention for mapping entities implementing <see cref="IAuditableEntity"/>.
 /// </summary>
 internal sealed class AuditableEntityConvention : IModelFinalizingConvention
 {
@@ -30,26 +30,24 @@ internal sealed class AuditableEntityConvention : IModelFinalizingConvention
     private static void ConfigureAuditableEntityProperties(IConventionEntityType entityType)
     {
         var lastModifiedAtProp = entityType.GetProperty(nameof(IAuditableEntity.LastModifiedAt));
+        lastModifiedAtProp.Builder.IsRequired(true);
         lastModifiedAtProp.Builder
-            .IsRequired(true)
-            ?.HasComment("The timestamp (UTC) when the entry was last modified.");
+            .HasComment("The timestamp (UTC) when the entry was last modified.");
 
-        entityType.GetProperty(nameof(IAuditableEntity.LastModifiedBy))
-            .Builder
-            .IsRequired(true)
-            ?.HasMaxLength(UserIdMaxLength)
-            ?.HasComment("The identifier of the user who last modified the entry.");
+        var lastModifiedByProp = entityType.GetProperty(nameof(IAuditableEntity.LastModifiedBy));
+        lastModifiedByProp.Builder.IsRequired(true);
+        lastModifiedByProp.Builder.HasMaxLength(UserIdMaxLength);
+        lastModifiedByProp.Builder
+            .HasComment("The identifier of the user who last modified the entry.");
 
         var createdAtProp = entityType.GetProperty(nameof(IAuditableEntity.CreatedAt));
-        createdAtProp.Builder
-            .IsRequired(true)
-            ?.HasComment("The timestamp (UTC) when the entry was created.");
+        createdAtProp.Builder.IsRequired(true);
+        createdAtProp.Builder.HasComment("The timestamp (UTC) when the entry was created.");
 
-        entityType.GetProperty(nameof(IAuditableEntity.CreatedBy))
-            .Builder
-            .IsRequired(true)
-            ?.HasMaxLength(UserIdMaxLength)
-            ?.HasComment("The identifier of the user who created the entry.");
+        var createdByProp = entityType.GetProperty(nameof(IAuditableEntity.CreatedBy));
+        createdByProp.Builder.IsRequired(true);
+        createdByProp.Builder.HasMaxLength(UserIdMaxLength);
+        createdByProp.Builder.HasComment("The identifier of the user who created the entry.");
 
         entityType.Builder.HasIndex([createdAtProp]);
 
@@ -60,14 +58,15 @@ internal sealed class AuditableEntityConvention : IModelFinalizingConvention
         var createdAtColumnName = createdAtProp.GetColumnName(tableId.Value);
         var lastModifiedAtColumnName = lastModifiedAtProp.GetColumnName(tableId.Value);
 
-        string lastModifiedAtCheckConstraintName =
-            $"ck_{tableName}_{lastModifiedAtColumnName}_{createdAtColumnName}";
-        string lastModifiedAtCheckConstraintSql =
-            $"{lastModifiedAtColumnName} >= {createdAtColumnName}";
+        if (string.IsNullOrEmpty(createdAtColumnName) ||
+            string.IsNullOrEmpty(lastModifiedAtColumnName))
+        {
+            return;
+        }
 
         entityType.Builder.HasCheckConstraint(
-            lastModifiedAtCheckConstraintName,
-            lastModifiedAtCheckConstraintSql
+            $"ck_{tableName}_audit_order",
+            $"{lastModifiedAtColumnName} >= {createdAtColumnName}"
         );
     }
 }

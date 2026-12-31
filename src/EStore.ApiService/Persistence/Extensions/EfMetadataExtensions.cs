@@ -1,3 +1,6 @@
+using System.Security.Cryptography;
+using System.Text;
+
 using Microsoft.EntityFrameworkCore.Metadata;
 
 namespace EStore.ApiService.Persistence.Extensions;
@@ -24,4 +27,7 @@ internal static class EfMetadataExtensions
             }
         }
     }
+
+    public static string QuoteIdentifier(string identifier) =>
+        "\"" + identifier.Replace("\"", "\"\"") + "\"";
 }

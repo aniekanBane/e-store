@@ -20,7 +20,8 @@ internal sealed class MonetaryAmountPropertyConvention : IModelFinalizingConvent
     {
         foreach (var entityType in modelBuilder.Metadata.GetEntityTypes())
         {
-            foreach (var monetaryAmountProperty in entityType.GetComplexPropertiesRecursively(MonetaryAmountType))
+            foreach (var monetaryAmountProperty in entityType
+                .GetComplexPropertiesRecursively(MonetaryAmountType))
             {
                 ConfigureProperties(monetaryAmountProperty.ComplexType);
             }
@@ -29,9 +30,8 @@ internal sealed class MonetaryAmountPropertyConvention : IModelFinalizingConvent
 
     private static void ConfigureProperties(IConventionComplexType complexType)
     {
-        complexType.GetProperty(nameof(MonetaryAmount.Amount))
-            .Builder
-            .HasPrecision(MonetaryAmount.Precision)
-            ?.HasScale(MonetaryAmount.Scale);
+        var amountProperty = complexType.GetProperty(nameof(MonetaryAmount.Amount));
+        amountProperty.Builder.HasPrecision(MonetaryAmount.Precision);
+        amountProperty.Builder.HasScale(MonetaryAmount.Scale);
     }
 }

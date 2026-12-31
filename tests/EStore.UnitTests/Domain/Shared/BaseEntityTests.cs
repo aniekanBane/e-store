@@ -130,7 +130,6 @@ public sealed class BaseEntityTests
         var entity = new TestEntity(Guid.NewGuid());
 
         Assert.Null(nullEntity);
-        Assert.Null(nullEntity);
         Assert.False(nullEntity == entity);
         Assert.True(nullEntity != entity);
         Assert.False(entity == nullEntity);

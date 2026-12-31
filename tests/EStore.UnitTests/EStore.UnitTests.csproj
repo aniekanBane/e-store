@@ -9,6 +9,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\..\src\EStore.ApiService\EStore.ApiService.csproj" />
+    <ProjectReference Include="..\EStore.TestHelpers\EStore.TestHelpers.csproj" />
   </ItemGroup>
 
   <ItemGroup>

@@ -1,1 +1,1 @@
-# E Store
+# E-Store

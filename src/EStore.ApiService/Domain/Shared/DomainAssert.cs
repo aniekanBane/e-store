@@ -1,4 +1,5 @@
 using System.Diagnostics.CodeAnalysis;
+using System.Numerics;
 using System.Runtime.CompilerServices;
 
 using EStore.ApiService.Domain.Shared.Exceptions;
@@ -45,6 +46,20 @@ public static class DomainAssert
         }
     }
 
+    public static void ExactLength(
+        string value,
+        int expectedLength,
+        string errorCode,
+        string? message = null,
+        [CallerArgumentExpression(nameof(value))] string? paramName = null)
+    {
+        if (value.Length != expectedLength)
+        {
+            message ??= $"{paramName} must be exactly {expectedLength} characters; was: {value.Length}.";
+            throw new DomainException(errorCode, message);
+        }
+    }
+
     public static void MaxLength(
         string value,
         int maxLength,
@@ -83,6 +98,32 @@ public static class DomainAssert
         if (value.CompareTo(from) < 0 || value.CompareTo(to) > 0)
         {
             message ??= $"{paramName} must be between {from} and {to}; was: {value}.";
+            throw new DomainException(errorCode, message);
+        }
+    }
+
+    public static void NonNegative<T>(
+        T value,
+        string errorCode,
+        string? message = null,
+        [CallerArgumentExpression(nameof(value))] string? paramName = null) where T : INumber<T>
+    {
+        if (value < T.Zero)
+        {
+            message ??= $"{paramName} cannot be negative; was: {value}.";
+            throw new DomainException(errorCode, message);
+        }
+    }
+
+    public static void Positive<T>(
+        T value,
+        string errorCode,
+        string? message = null,
+        [CallerArgumentExpression(nameof(value))] string? paramName = null) where T : INumber<T>
+    {
+        if (value <= T.Zero)
+        {
+            message ??= $"{paramName} must be positive; was: {value}.";
             throw new DomainException(errorCode, message);
         }
     }
