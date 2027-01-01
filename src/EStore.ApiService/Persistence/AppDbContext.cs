@@ -1,6 +1,8 @@
 using EStore.ApiService.Domain.Catalog;
+using EStore.ApiService.Domain.Shared.Enums;
 using EStore.ApiService.Domain.Shared.ValueObjects;
 using EStore.ApiService.Persistence.Conventions;
+using EStore.ApiService.Persistence.Converters;
 
 using Microsoft.EntityFrameworkCore;
 
@@ -14,7 +16,10 @@ public sealed class AppDbContext(DbContextOptions<AppDbContext> options) : DbCon
     {
         base.ConfigureConventions(configurationBuilder);
 
+        configurationBuilder.RegisterAllInVogenEfCoreConverter();
+
         configurationBuilder.Properties<Enum>().HaveConversion<string>().HaveMaxLength(32);
+        configurationBuilder.Properties<Currency>().HaveMaxLength(3).AreFixedLength();
         configurationBuilder.ComplexProperties<MonetaryAmount>();
         configurationBuilder.ComplexProperties<SeoMetadata>();
 
