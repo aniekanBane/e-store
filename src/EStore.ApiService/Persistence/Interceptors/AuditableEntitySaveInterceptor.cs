@@ -1,4 +1,5 @@
 using EStore.ApiService.Domain.Shared;
+using EStore.Common.Security;
 
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.ChangeTracking;
@@ -13,8 +14,11 @@ namespace EStore.ApiService.Persistence.Interceptors;
 /// An interceptor that automatically updates the audit fields of entities 
 /// implementing <see cref="IAuditableEntity"/> during SaveChanges operations.
 /// </summary>
+/// <param name="userContext"></param>
 /// <param name="timeProvider"></param>
-public sealed class AuditableEntitySaveInterceptor(TimeProvider timeProvider) : SaveChangesInterceptor
+public sealed class AuditableEntitySaveInterceptor(
+    ICurrentUserContext userContext,
+    TimeProvider timeProvider) : SaveChangesInterceptor
 {
     public override ValueTask<InterceptionResult<int>> SavingChangesAsync(
         DbContextEventData eventData,
@@ -30,7 +34,7 @@ public sealed class AuditableEntitySaveInterceptor(TimeProvider timeProvider) : 
     private void UpdateAuditableEntities(DbContext dbContext)
     {
         var now = timeProvider.GetCurrentInstant();
-        var currentUserId = "system"; // TODO: Replace with actual user ID retrieval logic
+        var currentUserId = userContext.CurrentUser.UserId ?? "system";
 
         foreach (var entry in dbContext.ChangeTracker.Entries<IAuditableEntity>())
         {
