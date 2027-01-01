@@ -10,6 +10,7 @@
     <Project Path="src/EStore.ApiService/EStore.ApiService.csproj" />
     <Project Path="src/EStore.AppHost/EStore.AppHost.csproj" />
     <Project Path="src/EStore.Common/EStore.Common.csproj" />
+    <Project Path="src/EStore.MigrationService/EStore.MigrationService.csproj" />
     <Project Path="src/EStore.ServiceDefaults/EStore.ServiceDefaults.csproj" />
     <Project Path="src/EStore.Web/EStore.Web.csproj" />
   </Folder>
